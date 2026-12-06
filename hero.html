@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            --color-background: #f2f2f2;
+        }
+
+        body {
+            background-color: var(--color-background);
+            margin: 0;
+            padding: 0;
+        }
+
+        .layout-grid {
+            --padding-inline: 1.25rem;
+            --content-max-width: 540px;
+            --wide-side: 540px;
+
+            display: grid;
+            width: 100%;
+            grid-template-columns:
+                [full-start] minmax(var(--padding-inline), 1fr) [wide-start] minmax(0, var(--wide-side)) [content-start] minmax(0, min(100% - (var(--padding-inline) * 2), var(--content-max-width))) [content-end] minmax(0, var(--wide-side)) [wide-end] minmax(var(--padding-inline), 1fr) [full-end];
+        }
+
+        /* 2. Plaats alle directe kinderen standaard in de 'content'-kolom */
+        .layout-grid>* {
+            grid-column: content;
+        }
+
+        /* 3. Utility-classes om uit te breken naar 'wide' of 'full' */
+        .layout-grid>.wide {
+            grid-column: wide;
+        }
+
+        .layout-grid>.full {
+            grid-column: full;
+        }
+
+        /* De hero zelf: breekt uit naar 'full', en is zelf ook weer een '.layout-grid' */
+        .hero {
+            min-height: 60vh;
+            /* Of een vaste hoogte, bijv. 500px */
+        }
+
+        /* Stapel ALLE directe kinderen van .hero op rij 1 zodat ze over elkaar vallen */
+        .hero>* {
+            grid-row: 1;
+        }
+
+        /* Laag 1: Afbeelding */
+        .hero-img {
+            grid-column: full;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Zorgt dat de foto netjes bijsnijdt zonder te vervormen */
+            z-index: 1;
+        }
+
+        /* Laag 2: Overlay */
+        .hero-overlay {
+            grid-column: full;
+            background: rgba(0, 0, 0, 0.5);
+            /* Zwarte laag met 50% doorzichtigheid */
+            z-index: 2;
+        }
+
+        /* Laag 3: Tekst op content-breedte */
+        .hero-content {
+            grid-column: content;
+            /* Gebruikt de middelste kolom uit .layout-grid! */
+            z-index: 3;
+            align-self: center;
+            /* Centreert de tekst verticaal in de hero */
+            color: white;
+            padding-block: 3rem;
+            /* Zorgt dat de tekst nooit tegen de boven/onderkant plakt */
+        }
+    </style>
+</head>
+
+<body>
+    <main class="layout-grid">
+
+        <section class="hero full layout-grid">
+            <!-- Laag 1: Afbeelding over de volle breedte -->
+            <img src="/_assets/images/more.jpg" alt="Sfeerbeeld" class="hero-img">
+
+            <!-- Laag 2: Donkere overlay over de volle breedte -->
+            <div class="hero-overlay"></div>
+
+            <!-- Laag 3: Tekst netjes op 'content'-breedte -->
+            <div class="hero-content">
+                <h1>Welkom op onze website</h1>
+                <p>Deze tekst staat op exact dezelfde lijn als de rest van de pagina.</p>
+            </div>
+        </section>
+
+        <!-- Rest van de pagina -->
+        <p>Hier begint de normale content van de pagina...</p>
+
+    </main>
+</body>
+
+</html>

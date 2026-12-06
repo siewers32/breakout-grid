@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .breakout-grid {
+           --padding-inline: 1.25rem;
+            --content-max-width: 540px;
+            --wide-max-width: 540px;
+
+            /* Bereken de breedte van de extra 'uitbreek-stroken' */
+            --wide-side: max(0px, calc((var(--wide-max-width) - var(--content-max-width)) / 2));
+
+            display: grid;
+            width: 100%;
+            /* Voorkomt dat het grid krimpt bij korte tekstregels */
+            grid-template-columns:
+                [full-start] minmax(var(--padding-inline), 1fr) 
+                [wide-start] minmax(0, var(--wide-side)) 
+                [content-start] minmax(0, min(100% - (var(--padding-inline) * 2), var(--content-max-width))) 
+                [content-end] minmax(0, var(--wide-side)) 
+                [wide-end] minmax(var(--padding-inline), 1fr) 
+                [full-end];
+        }
+
+
+        /* Standaard: plaats alle directe kinderen in de smalle 'content'-kolom */
+        .breakout-grid>* {
+            grid-column: content-start / content-end;
+            /* Korte schrijfwijze hiervoor is simpelweg: grid-column: content; */
+        }
+
+        /* Maak specifieke elementen breder ('wide') */
+        .breakout-grid>.wide {
+            grid-column: wide-start / wide-end;
+        }
+
+        /* Laat specifieke elementen de volledige schermbreedte ('full') pakken */
+        .breakout-grid>.full {
+            grid-column: full-start / full-end;
+        }
+
+        .breakout-grid>.full {
+            grid-column: full;
+
+            /* Maak van het full-element zelf een subgrid dat de 5 kolommen erft */
+            display: grid;
+            grid-template-columns: subgrid;
+        }
+
+        /* Plaats de inhoud binnen de full-sectie weer netjes in de middelste kolom */
+        .breakout-grid>.full>* {
+            grid-column: content;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="breakout-grid">
+        <p>Deze paragraaf heeft automatisch de 'content'-breedte.</p>
+
+        <section class="full" style="background: #f0f0f0;">
+            <h2>Deze kop staat weer exact uitgelijnd met de paragraaf erboven!</h2>
+        </section>
+    </main>
+</body>
+
+</html>

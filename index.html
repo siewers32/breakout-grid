@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-size:16px;
+        }
+        /* .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr;
+            background-color: dodgerblue;
+            padding: 1rem;
+            gap: 1rem;
+        } */
+
+        .container {
+            display:grid;
+            grid-template:
+              'toc-menu main' 
+              'page-menu main'
+              / 1fr 4fr
+
+        }
+
+        .page-menu { grid-area: page-menu; }
+        .toc-menu { grid-area: toc-menu; }
+        .main { grid-area: main; }
+
+        .grid-item {
+            background-color: #1f1f1f;
+            border: 1px solid white;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="grid-item page-menu">
+            Page menu<br>
+            Hier een linkje<br>
+            <a href="/#">Bla</a>
+        </div>        
+        <div class="grid-item toc-menu">
+            TOC menu
+        </div>
+        <div class="grid-item main">
+            Dit is een grid-item 03
+            En hier nog wat<br>
+            En daar nog wat
+        </div>
+
+    </div>
+    
+</body>
+</html>
